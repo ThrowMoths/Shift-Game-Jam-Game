@@ -13,13 +13,14 @@ radius = 64.03124
 
 [node name="Area2D" type="Area2D" unique_id=1279050439 groups=["Enemy"]]
 script = ExtResource("1_t4mhq")
+spriteName = "elemental"
 maxHealth = 10.0
 type = 2
 invincibilityTimer = 1.0
 metadata/ObjectName = "Test Enemy"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1982985537]
-modulate = Color(0.279462, 0.59255064, 0.7688106, 1)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_4l1ao")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=462504614]

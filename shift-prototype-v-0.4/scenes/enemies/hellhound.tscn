@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bxlp5vr76xebh"]
 
 [ext_resource type="Script" uid="uid://c3i1857j6v0fy" path="res://scripts/enemyCode/enemy.gd" id="1_jdssq"]
-[ext_resource type="Texture2D" uid="uid://yj5ulvxdyary" path="res://assets/HellhoundBase.png" id="2_rweo6"]
+[ext_resource type="Texture2D" uid="uid://dx2fcvyaaxdnu" path="res://assets/icon.svg" id="2_rweo6"]
 [ext_resource type="Script" uid="uid://bcrmgx6f0b2kh" path="res://scripts/enemyCode/attackerBehaviour.gd" id="3_of7c4"]
 [ext_resource type="PackedScene" uid="uid://bidyqby88gewh" path="res://scenes/Soft Collider.tscn" id="4_5n868"]
 
@@ -13,6 +13,7 @@ radius = 64.03124
 
 [node name="Area2D" type="Area2D" unique_id=1279050439 groups=["Enemy"]]
 script = ExtResource("1_jdssq")
+spriteName = "hellhound"
 maxHealth = 20.0
 invincibilityTimer = 1.0
 metadata/ObjectName = "Test Enemy"

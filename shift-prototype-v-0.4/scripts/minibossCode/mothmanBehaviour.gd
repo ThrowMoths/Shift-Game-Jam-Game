@@ -28,6 +28,9 @@ var t: float = 0
 @onready var moth := preload("res://scenes/minibosses/moth.tscn")
 @onready var mothSpawner := preload("res://scenes/minibosses/mothSpawner.tscn")
 
+@onready var MONSTERsprite := preload("res://assets/mothMONSTER.png")
+@onready var UNHOLYsprite := preload("res://assets/mothSPIRIT.png")
+
 func _ready() -> void:
 	await get_tree().process_frame
 	# Gets the player pointer from the parent Area2D
@@ -99,10 +102,10 @@ func shift() -> void:
 	var type: EnemyTypeWrapper.Type = get_parent().type
 	if type == EnemyTypeWrapper.Type.MONSTER:
 		get_parent().type = EnemyTypeWrapper.Type.UNHOLY
-		get_parent().sprite.modulate = Color(0,1,0)
+		get_parent().sprite.texture = UNHOLYsprite
 	elif type == EnemyTypeWrapper.Type.UNHOLY:
 		get_parent().type = EnemyTypeWrapper.Type.MONSTER
-		get_parent().sprite.modulate = Color(1,0,0)
+		get_parent().sprite.texture = MONSTERsprite
 
 # Throws moths
 func mothSwarm() -> void:

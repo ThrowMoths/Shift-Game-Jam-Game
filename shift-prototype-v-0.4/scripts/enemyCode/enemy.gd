@@ -1,5 +1,10 @@
 extends Area2D
 
+@onready var sprite = $Sprite2D
+@export var spriteName: String 
+var baseSprite: Object
+var attackSprite: Object
+
 # Health variables, self explanatory
 var health: float
 @export var maxHealth: float
@@ -38,7 +43,18 @@ var roomPos: Vector2
 func _ready() -> void:
 	health = maxHealth
 	
+	if spriteName:
+		baseSprite = load("res://assets/{0}Base.png".format([spriteName]))
+		attackSprite = load("res://assets/{0}Attack.png".format([spriteName]))
+		sprite.texture = baseSprite
+	
 func _physics_process(delta: float) -> void:
+	# Fetches player object from the current scene
+	player = get_tree().current_scene.Player
+	
+	# Rotates sprite to face player
+	sprite.rotation = self.get_angle_to(player.position)
+	
 	# Uses a boolean for the invincibility calculations
 	if invincibilityFlag:
 		invincibilityTimer -= delta
@@ -64,9 +80,6 @@ func _physics_process(delta: float) -> void:
 		softCollVelocity+=softCollider.get_push_vector()*delta*500
 	else:
 		softCollVelocity=Vector2.ZERO
-	
-	# Fetches player object from the current scene
-	player = get_tree().current_scene.Player
 	
 	# Fetches bodies in order to do damage to them and knockback
 	for body: Node2D in get_overlapping_bodies():

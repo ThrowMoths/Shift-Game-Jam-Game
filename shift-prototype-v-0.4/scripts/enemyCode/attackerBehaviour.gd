@@ -46,7 +46,8 @@ func _process(delta: float) -> void:
 		get_parent().moveVelocity = Vector2(500,0).rotated(self.get_angle_to(player.position))
 	
 	if attackReady:
-		get_parent().modulate = Color(0, 0, 0)
+		if get_parent().spriteName: get_parent().sprite.texture = get_parent().attackSprite
+		
 		var newAttack := meleeAttack.instantiate()
 		newAttack.rotation = self.get_angle_to(player.position)
 		newAttack.damage = attackDamage
@@ -58,3 +59,6 @@ func _process(delta: float) -> void:
 		inAttack = false
 		attackPrepare = baseAttackPrepare
 		attackReady = false
+		
+		await get_tree().create_timer(0.2).timeout
+		if get_parent().spriteName: get_parent().sprite.texture = get_parent().baseSprite

@@ -26,7 +26,8 @@ func _process(delta: float) -> void:
 			attackOffCooldown = true
 			
 	if attackOffCooldown:
-		get_parent().modulate = Color(0, 0, 0)
+		if get_parent().spriteName: get_parent().sprite.texture = get_parent().attackSprite
+
 		var newAttack := spellcasterAttack.instantiate()
 		newAttack.timeToAttack = timeToAttack
 		newAttack.damage = attackDamage
@@ -35,3 +36,6 @@ func _process(delta: float) -> void:
 		
 		attackCooldown = baseAttackCooldown
 		attackOffCooldown = false
+		
+		await get_tree().create_timer(0.75).timeout
+		if get_parent().spriteName: get_parent().sprite.texture = get_parent().baseSprite

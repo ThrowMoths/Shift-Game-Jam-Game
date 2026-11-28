@@ -21,6 +21,8 @@ var inAttack: bool = false
 var attackPrepare: float
 var attackReady: bool = false
 
+var camera: Object
+
 @onready var throwerAttack := preload("res://scenes/enemies/EnemyThrowerAttack.tscn")
 
 func _ready() -> void:
@@ -31,6 +33,8 @@ func _ready() -> void:
 	attackPrepare = baseAttackPrepare
 	newTargetCooldown = baseNewTargetCooldown
 	
+	camera = get_tree().current_scene.camera
+	
 	rng = RandomNumberGenerator.new()
 	getTargetPosition()
 	
@@ -40,20 +44,14 @@ func getTargetPosition() -> void:
 	if !checkInBounds(targetPosition): getTargetPosition()
 	
 func checkInBounds(point: Vector2) -> bool:
-	var spaceState := get_world_2d().direct_space_state
-	var query := PhysicsPointQueryParameters2D.new()
+	var halfSize = (camera.get_viewport_rect().size / camera.zoom) * 0.5
+	var cornerPos = camera.get_screen_center_position() - halfSize
 	
-	query.position = point
-	query.collide_with_bodies = true
-	query.collide_with_areas = true
-	
-	var collisionObjects := spaceState.intersect_point(query)
-	
-	for obj in collisionObjects:
-		if obj.collider.is_in_group("Wall"):
-			return false
-	
-	return true
+	var localPos = point - cornerPos
+
+	if localPos.x >= 100 and localPos.x <= 2150 and localPos.y >= 100 and localPos.y <= 1150:
+		return true
+	return false
 
 # Throwers try and stay at a set range from you and throw attacks intermittently
 func _process(delta: float) -> void:
@@ -87,7 +85,7 @@ func _process(delta: float) -> void:
 			get_parent().position = targetPosition
 	
 	if attackReady:
-		get_parent().modulate = Color(0, 0, 0)
+		if get_parent().spriteName: get_parent().sprite.texture = get_parent().baseSprite
 		
 		var newAttack1 := throwerAttack.instantiate()
 		var newAttack2 := throwerAttack.instantiate()
@@ -118,3 +116,6 @@ func _process(delta: float) -> void:
 		inAttack = false
 		attackPrepare = baseAttackPrepare
 		attackReady = false
+		
+		await get_tree().create_timer(0.2).timeout
+		if get_parent().spriteName: get_parent().sprite.texture = get_parent().baseSprite
