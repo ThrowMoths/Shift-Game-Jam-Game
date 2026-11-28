@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://2ofu27m52y3o"]
+
+[ext_resource type="Script" uid="uid://cvi83he1eu3a4" path="res://scripts/bossCode/spear.gd" id="1_73536"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1k06"]
+size = Vector2(419, 73)
+
+[node name="Area2D" type="Area2D" unique_id=2119730475]
+script = ExtResource("1_73536")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1759692816]
+polygon = PackedVector2Array(-2, -10, -2, 8, 250, 8, 263, 36, 425, 0, 261, -44, 250, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1757012129]
+position = Vector2(210.5, -4.5)
+shape = SubResource("RectangleShape2D_e1k06")

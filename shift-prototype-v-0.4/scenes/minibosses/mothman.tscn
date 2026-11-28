@@ -28,7 +28,7 @@ shape = SubResource("RectangleShape2D_47ip8")
 
 [node name="Behaviour" type="Node2D" parent="." unique_id=1219813555]
 script = ExtResource("3_vs1fi")
-attackDamage = 40.0
+attackDamage = 20.0
 baseAttackCooldown = 2.5
 baseAttackPrepare = 1.0
 baseShiftCooldown = 10.0

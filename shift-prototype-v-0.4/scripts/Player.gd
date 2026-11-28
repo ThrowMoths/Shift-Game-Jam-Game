@@ -9,7 +9,8 @@ var health:=100.0
 var maxHealth:=100.0
 var dashing :=false
 var dashDirection:=Vector2.ZERO
-var dashDamage:=6.0
+# This does not have i-frames!
+var dashDamage:=1.2
 var dashSpeed:=2000.0
 var invincibility:=0.3
 var abilityCooldown:=0.0

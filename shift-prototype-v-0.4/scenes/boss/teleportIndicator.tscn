@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c57cpnm26st86"]
+
+[ext_resource type="Script" uid="uid://bmyx1pthgwapj" path="res://scripts/bossCode/teleportIndicator.gd" id="1_r1lb3"]
+
+[node name="TeleportIndicator" type="Node2D" unique_id=1061556091]
+script = ExtResource("1_r1lb3")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1685624980]
+polygon = PackedVector2Array(-1, -230, -75, -76, -231, 2, -75, 55, -1, 201, 62, 58, 229.60767, -0.73776245, 52, -79)
+uv = PackedVector2Array(-1, -230, -75, -76, -231, 2, -75, 55, -1, 201, 62, 58, 193, -2, 52, -79)
