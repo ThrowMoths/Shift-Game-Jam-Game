@@ -40,6 +40,8 @@ var direction: float = 1
 @onready var meleeAttack := preload("res://scenes/minibosses/MinibossMeleeAttack.tscn")
 @onready var spearAttack := preload("res://scenes/boss/spear.tscn")
 
+@onready var daggerAttack := preload("res://scenes/minibosses/dagger.tscn")
+
 @onready var spellAttack := preload("res://scenes/enemies/EnemySpellcasterAttack.tscn")
 
 func _ready() -> void:
@@ -163,7 +165,6 @@ func _process(delta: float) -> void:
 	if attackOffCooldown and !inAttack:
 		get_parent().modulate = Color(0, 0, 0)
 		attackRNG = rng.randi_range(0, 5)
-		attackRNG = 5
 		inAttack = true
 		get_parent().text.set_text(str(attackRNG))
 	
@@ -174,8 +175,8 @@ func _process(delta: float) -> void:
 			match attackRNG:
 				0: slash()
 				1: spearThrust()
-				2: throwerAttack1()
-				3: throwerAttack2()
+				2: spellKnife()
+				3: trackerKnife()
 				4: lightningStorm()
 				5: blackHole()
 
@@ -216,17 +217,60 @@ func spearThrust() -> void:
 
 	reset()
 	
-# 
-func throwerAttack1() -> void:
-	get_parent().modulate = Color(0, 0, 0)	
-
-	reset()
-
-# 
-func throwerAttack2() -> void:
+# Throws knives that summon spellcaster attacks
+func spellKnife() -> void:
 	get_parent().modulate = Color(0, 0, 0)	
 	
+	var newAttacks: Array = []
+	for i in range(3):
+		newAttacks.append(daggerAttack.instantiate())
+		newAttacks[i].speed = attackSpeed
+		# This can hit you twice
+		newAttacks[i].damage = attackDamage / 2
+		get_tree().current_scene.add_child(newAttacks[i])
+		newAttacks[i].position = get_parent().position
+		newAttacks[i].angle = self.get_angle_to(player.position) - (PI / 16) + i * (PI / 16)
+		newAttacks[i].rotation = newAttacks[i].angle
+		newAttacks[i].summon = true
+		newAttacks[i].move = true
+		
 	reset()
+
+# Throws a knife that stops and realigns to you twice
+func trackerKnife() -> void:
+	get_parent().modulate = Color(0, 0, 0)
+	
+	var newAttacks: Array = []
+	for i in range(3):
+		newAttacks.append(daggerAttack.instantiate())
+		newAttacks[i].speed = attackSpeed * 0.75
+		newAttacks[i].damage = attackDamage 
+		get_tree().current_scene.add_child(newAttacks[i])
+		newAttacks[i].position = get_parent().position
+		newAttacks[i].angle = self.get_angle_to(player.position) - (PI / 8) + i * (PI / 8)
+		newAttacks[i].rotation = newAttacks[i].angle
+		newAttacks[i].move = true
+		newAttacks[i].player = get_parent().player
+		newAttacks[i].scale *= 1.2
+	
+	reset()
+	
+	for i in range(2):
+		await get_tree().create_timer(0.6 - (0.2 * i)).timeout
+	
+		for j in range(3):
+			if newAttacks[j]:
+				newAttacks[j].move = false
+				newAttacks[j].toPlayer()
+			
+		await get_tree().create_timer(0.2 + (0.1 * i)).timeout
+	
+		for j in range(3):
+			if newAttacks[j]:
+				newAttacks[j].speed *= 2
+				newAttacks[j].move = true
+			
+		reset()
 	
 # Summons spellcaster attacks which go off in sequence
 func lightningStorm() -> void:
@@ -242,7 +286,7 @@ func lightningStorm() -> void:
 		newAttacks.append(spellAttack.instantiate())
 		newAttacks[i].timeToAttack = 0.5 + 0.5 * i
 		newAttacks[i].damage = attackDamage
-		newAttacks[i].deactivateTime = 0.2
+		newAttacks[i].deactivateTime = 0.1
 		get_tree().current_scene.add_child(newAttacks[i])
 		newAttacks[i].scale *= 2
 		newAttacks[i].position = camera.get_screen_center_position() + moveVectors[i]

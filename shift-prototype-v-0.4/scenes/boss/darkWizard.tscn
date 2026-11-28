@@ -32,7 +32,7 @@ attackDamage = 40.0
 baseAttackCooldown = 3.0
 baseAttackPrepare = 1.0
 baseShiftCooldown = 10.0
-attackSpeed = 1800.0
+attackSpeed = 1200.0
 
 [node name="Health Outline" type="Line2D" parent="." unique_id=1514667052]
 position = Vector2(0, -89)

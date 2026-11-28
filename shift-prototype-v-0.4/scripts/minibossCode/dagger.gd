@@ -10,6 +10,10 @@ var move: bool = false
 var surrounding: bool = false
 var targetPos: Vector2
 
+var player: Object
+var summon: bool = false
+@onready var spellAttack := preload("res://scenes/enemies/EnemySpellcasterAttack.tscn")
+
 func _ready() -> void:
 	pass
 	
@@ -20,6 +24,15 @@ func _process(delta: float) -> void:
 		surround(delta)
 	
 	for body: Node2D in get_overlapping_bodies():
+		if summon:
+			var newAttack = spellAttack.instantiate()
+			newAttack.timeToAttack = 1
+			newAttack.damage = damage
+			get_tree().current_scene.add_child(newAttack)
+			newAttack.position = position
+			newAttack.scale *= 1.75
+			summon = false
+			
 		if body.is_in_group("Player"):
 			contact(body)
 		if body.is_in_group("Wall") and !deleted:
@@ -36,3 +49,10 @@ func contact(body: Node2D) -> void:
 			body.take_knockback(Vector2(1500,0).rotated(angle))
 		
 		active = false
+
+func toPlayer() -> void:
+	angle = 0
+	rotation = 0
+	
+	angle = self.get_angle_to(player.position)
+	rotation = angle
