@@ -19,7 +19,6 @@ invincibilityTimer = 1.0
 metadata/ObjectName = "Test Enemy"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1982985537]
-modulate = Color(0.90762115, 0.325889, 0.402459, 1)
 texture = ExtResource("2_vs1fi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=462504614]

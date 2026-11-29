@@ -29,7 +29,7 @@ var t: float = 0
 @onready var mothSpawner := preload("res://scenes/minibosses/mothSpawner.tscn")
 
 @onready var MONSTERsprite := preload("res://assets/mothMONSTER.png")
-@onready var UNHOLYsprite := preload("res://assets/mothSPIRIT.png")
+@onready var UNHOLYsprite := preload("res://assets/mothUNHOLY.png")
 
 func _ready() -> void:
 	await get_tree().process_frame
@@ -38,7 +38,7 @@ func _ready() -> void:
 	camera = get_tree().current_scene.camera
 	
 	get_parent().type = EnemyTypeWrapper.Type.MONSTER
-	get_parent().sprite.modulate = Color(1,0,0)
+	get_parent().sprite.texture = MONSTERsprite
 	
 	attackCooldown = baseAttackCooldown
 	attackPrepare = baseAttackPrepare

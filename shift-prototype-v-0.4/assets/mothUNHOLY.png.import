@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7svklelip0w0"
-path="res://.godot/imported/mothSPIRIT.png-efc70bf7011d14a0f58eb4ff0b1854ce.ctex"
+path="res://.godot/imported/mothUNHOLY.png-572a9f25fe60092593c2d9a83f880568.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/mothSPIRIT.png"
-dest_files=["res://.godot/imported/mothSPIRIT.png-efc70bf7011d14a0f58eb4ff0b1854ce.ctex"]
+source_file="res://assets/mothUNHOLY.png"
+dest_files=["res://.godot/imported/mothUNHOLY.png-572a9f25fe60092593c2d9a83f880568.ctex"]
 
 [params]
 
